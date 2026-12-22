@@ -45,5 +45,5 @@ Thumbs.db
 !.env.example
 *.log
 
-# Keep the two small, reviewed figure PNGs in docs/figures
+# Keep the reviewed figure PNG in docs/figures
 !docs/figures/*.png

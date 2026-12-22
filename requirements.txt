@@ -5,5 +5,6 @@ numpy>=1.23
 scikit-learn>=1.2
 hdbscan>=0.8.33
 Pillow>=9.0
+opencv-python>=4.10.0
 tqdm>=4.65
 matplotlib>=3.7

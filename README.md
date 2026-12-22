@@ -16,13 +16,13 @@
   → 输出候选簇、单次标签与个体质心库
 ```
 
-流程配置见 [`configs/final_pipeline.json`](configs/final_pipeline.json)。参数、方法细节与实验记录见 [`docs/technical_report.md`](docs/technical_report.md)、[`docs/experiment_log.md`](docs/experiment_log.md)。
+流程配置见 [`configs/final_pipeline.json`](configs/final_pipeline.json)。参数、方法细节与实验记录见 [`docs/technical_report.md`](docs/technical_report.md)、[`docs/experiment_log.md`](docs/experiment_log.md)。CV／面试用的一页研究小结见 [`docs/one_page_summary.md`](docs/one_page_summary.md)。
 
 ## 数据来源
 
 原项目的人脸裁剪图来自 **LoTE-Animal（LoTE）数据集**。LoTE-Animal 是用于濒危动物行为与视觉理解的长时程相机陷阱数据集（Liu et al., ICCV 2023，<https://lote-animal.github.io/>）。
 
-仓库不分发原始图像、特征文件、簇拼图、个体库或模型权重。LoTE-Animal 数据的使用需遵循原数据集许可与项目合作约定。
+仓库不分发原始图像，也不分发全量 450 张样本的特征文件、簇标签 JSON、簇拼图、个体库或模型权重。LoTE-Animal 数据的使用需遵循原数据集许可与项目合作约定。
 
 ## 实现要点
 
@@ -76,13 +76,14 @@
 │   ├── technical_report.md
 │   ├── results_notes.md
 │   ├── experiment_log.md
+│   ├── one_page_summary.md
 │   └── figures/cse_tradeoff.png
 └── tests/test_synthetic_pipeline.py
 ```
 
 ## 快速验证
 
-Python 3.10 环境，依赖见 [`requirements.txt`](requirements.txt)。
+Python 3.10/3.11 环境，依赖见 [`requirements.txt`](requirements.txt)。
 
 ```bash
 python -m venv .venv
@@ -91,7 +92,10 @@ pip install -r requirements.txt
 python -m unittest tests.test_synthetic_pipeline -v
 ```
 
-合成测试生成 4 组可分的人工特征，依次运行 HDBSCAN → 噪声二次聚类 → 质心库导出 → 匹配。已在 `panda_id` 环境验证：Python 3.10.20、torch 2.10.0、hdbscan 0.8.42、scikit-learn 1.7.2、numpy 2.2.6。
+合成测试生成 4 组可分的人工特征，依次运行 HDBSCAN → 噪声二次聚类 → 质心库导出 → 匹配；不运行 DINOv2 特征提取、投影头训练或 OpenCV 预处理。
+
+- 原打包记录（`panda_id` 环境）：Python 3.10.20、torch 2.10.0、hdbscan 0.8.42、scikit-learn 1.7.2、numpy 2.2.6。
+- 维护复测（Python 3.11.7、hdbscan 0.8.42、scikit-learn 1.8.0、numpy 1.26.4，2026-12-22）：`python -m unittest discover -s tests -p 'test_*.py' -v`，1 个测试通过。
 
 重新生成扫描图：
 
