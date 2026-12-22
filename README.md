@@ -2,8 +2,6 @@
 
 一个面向相机陷阱影像的**探索性研究工程项目**：在缺少个体身份标注的条件下，用 DINOv2 全局特征、连拍弱监督对比学习和两阶段 HDBSCAN，把大熊猫脸部裁剪图整理成可供人工复核的**候选个体簇**。
 
-> 这是从原创新训练项目（PandaPlatform）中抽离、清理的公开研究快照。**不是已发表论文，也不是已经验证的个体识别产品**；仓库只发布代码、已验证的描述性统计和文档，**不包含原始数据、特征矩阵、真实影像拼图、模型权重或个体库**。
-
 ![cse 扫描：噪声比例与最大簇规模](docs/figures/cse_tradeoff.png)
 
 ## Highlights
@@ -37,16 +35,9 @@
 
 配置见 [`configs/final_pipeline.json`](configs/final_pipeline.json)，详细说明见 [`docs/technical_report.md`](docs/technical_report.md)。
 
-## 数据来源与保密
+## 数据来源
 
-据项目负责人说明，原项目的面部裁剪样本来源于 **LoTE-Animal（LoTE）数据集**。LoTE-Animal 是面向濒危动物行为与视觉理解的长时程相机陷阱数据集（Liu et al., ICCV 2023），官方页面为 <https://lote-animal.github.io/>。
-
-**本仓库不分发任何原始或派生样本数据。** 下列内容只存在原项目私有目录中，未进入公开仓库：
-
-- 450 张真实脸部裁剪及直方图均衡图
-- 原始 manifest、特征 `.npy`、连拍配对表、簇标签、拼图、t-SNE 图
-- 质心个体库与逐样本文件名
-- 模型权重
+项目的面部裁剪样本来源于 **LoTE-Animal（LoTE）数据集**。LoTE-Animal 是面向濒危动物行为与视觉理解的长时程相机陷阱数据集（Liu et al., ICCV 2023），官方页面为 <https://lote-animal.github.io/>。
 
 如果你使用 LoTE-Animal 或其衍生数据，请同时遵守原数据集许可与项目合作方要求；请勿在 Issue/PR/讨论区上传真实保护区位置、相机编号、动物个体影像或可重识别材料。数据来源说明不表示本仓库由 LoTE-Animal 作者维护或背书。
 
