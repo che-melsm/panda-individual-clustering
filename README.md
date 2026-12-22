@@ -18,8 +18,6 @@
 
 流程配置见 [`configs/final_pipeline.json`](configs/final_pipeline.json)。参数、方法细节与实验记录见 [`docs/technical_report.md`](docs/technical_report.md)、[`docs/experiment_log.md`](docs/experiment_log.md)。
 
-![HDBSCAN cse 扫描：噪声比例与最大簇规模](docs/figures/cse_tradeoff.png)
-
 ## 数据来源
 
 原项目的人脸裁剪图来自 **LoTE-Animal（LoTE）数据集**。LoTE-Animal 是用于濒危动物行为与视觉理解的长时程相机陷阱数据集（Liu et al., ICCV 2023，<https://lote-animal.github.io/>）。
