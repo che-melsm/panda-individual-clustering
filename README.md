@@ -1,5 +1,7 @@
 # Panda Individual Clustering
 
+[![CI](https://github.com/che-melsm/panda-individual-clustering/actions/workflows/ci.yml/badge.svg)](https://github.com/che-melsm/panda-individual-clustering/actions/workflows/ci.yml)
+
 基于图像特征与密度聚类的无标注大熊猫个体候选分组流程。输入为授权使用的人脸裁剪图，输出为候选簇标签、簇质心库及匹配结果。
 
 ## 方法
@@ -96,6 +98,7 @@ python -m unittest tests.test_synthetic_pipeline -v
 
 - 原打包记录（`panda_id` 环境）：Python 3.10.20、torch 2.10.0、hdbscan 0.8.42、scikit-learn 1.7.2、numpy 2.2.6。
 - 维护复测（Python 3.11.7、hdbscan 0.8.42、scikit-learn 1.8.0、numpy 1.26.4，2026-12-22）：`python -m unittest discover -s tests -p 'test_*.py' -v`，1 个测试通过。
+- GitHub Actions 在每次 push / pull request 上用 Python 3.11 运行同一个合成测试（[`.github/workflows/ci.yml`](.github/workflows/ci.yml)）。CI 只安装该测试需要的 `numpy`、`scikit-learn`、`hdbscan`，版本与上方维护复测一致；不运行 DINOv2 特征提取、OpenCV 预处理、投影头训练或真实数据流程。
 
 重新生成扫描图：
 
