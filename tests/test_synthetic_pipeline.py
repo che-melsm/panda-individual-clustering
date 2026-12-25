@@ -31,6 +31,24 @@ def run_script(name: str, *args: object) -> None:
 
 
 class SyntheticPipelineTest(unittest.TestCase):
+    def test_invalid_vectors_are_not_reported_as_new_individuals(self) -> None:
+        for bad in ([np.nan, 1], [np.inf, 0], [0, 0]):
+            with self.subTest(bad=bad):
+                with self.assertRaisesRegex(ValueError, "queries"):
+                    match_embeddings(bad, [[1, 0]], [7], threshold=0.28)
+                with self.assertRaisesRegex(ValueError, "centroids"):
+                    match_embeddings([1, 0], [[1, 0], bad], [7, 9], threshold=0.28)
+        with self.assertRaisesRegex(ValueError, "centroids"):
+            match_embeddings([1, 0], np.empty((0, 2)), [], threshold=0.28)
+        with self.assertRaisesRegex(ValueError, "threshold"):
+            match_embeddings([1, 0], [[1, 0]], [7], threshold=np.nan)
+
+    def test_exact_threshold_is_inclusive_for_single_query(self) -> None:
+        row, = match_embeddings([3, 0], [[2, 0]], [7], threshold=1.0)
+        self.assertTrue(row["accepted"])
+        self.assertEqual(row["assigned_label"], 7)
+        self.assertEqual(row["similarity"], 1.0)
+
     def test_two_stage_clustering_export_and_match(self) -> None:
         rng = np.random.default_rng(42)
         n_groups, per_group, dim = 4, 6, 16

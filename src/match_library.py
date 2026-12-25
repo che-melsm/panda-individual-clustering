@@ -40,6 +40,14 @@ def match_embeddings(
         raise ValueError(f"dimension mismatch: queries {q.shape[1]} vs centroids {c.shape[1]}")
     if c.shape[0] != len(label_order):
         raise ValueError("centroids row count must equal label_order length")
+    if not np.isfinite(threshold):
+        raise ValueError("threshold must be finite")
+    if c.shape[0] == 0:
+        raise ValueError("centroids must contain at least one row")
+    # Invalid vectors have no cosine direction, not evidence of a new individual.
+    for name, vectors in (("queries", q), ("centroids", c)):
+        if not np.isfinite(vectors).all() or not np.any(vectors, axis=1).all():
+            raise ValueError(f"{name} must contain only finite, nonzero vectors")
     q = l2_normalize_rows(q)
     c = l2_normalize_rows(c)
     sims = q @ c.T
